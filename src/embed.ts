@@ -38,6 +38,18 @@ export type BasedashTheme = "light" | "dark" | "auto";
 export type BasedashRole = "ADMIN" | "MEMBER" | "VIEWER";
 
 export interface EmbedUser {
+  /**
+   * The identity Basedash signs the token in as. A token for an email that
+   * belongs to a verified Basedash account that is already an active member of
+   * the organization, including an admin, signs in as that account; any other
+   * email signs in as the embed user Basedash keeps for that address, with its
+   * chats and other work.
+   *
+   * Only sign an email your server has verified belongs to the user, or an
+   * address you derive from your own user ID on a domain you control. Never
+   * sign an email a user can set or change without verifying it, or they can
+   * sign in as someone else, including your Basedash admins.
+   */
   email: string;
   firstName?: string;
   lastName?: string;

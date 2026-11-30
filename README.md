@@ -23,7 +23,8 @@ React 18.2 and React 19 are supported.
 import { createEmbedToken } from "@basedash/embed/server";
 
 export async function GET() {
-  // Get this identity from your authenticated server session.
+  // Get this identity from your authenticated server session. Sign only an
+  // email the user has verified; see Access control.
   const user = {
     email: "jane@example.com",
     firstName: "Jane",
@@ -280,8 +281,15 @@ Basedash enforces access from the signed token and its own permissions:
   can widen the data a user sees. Only send group names your server controls,
   never names a user can choose or rename, such as a team name in your app.
 - When `email` belongs to a verified Basedash account that is already an active
-  member of your organization, the embed signs in as that account and ignores
-  `role` and `groups`.
+  member of your organization, including an admin, the embed signs in as that
+  account and ignores `role` and `groups`. Any other email signs in as the
+  embed user Basedash keeps for that address, with its chats and other work.
+- `email` is therefore the identity the user signs in as. Only sign an email
+  your server has verified belongs to the user, or an address you derive from
+  your own user ID on a domain you control, such as
+  `user-123@embed.example.com`. If users can set or change their email without
+  verifying it, a user who sets it to your Basedash admin's address signs in as
+  that admin.
 
 For least privilege, sign `VIEWER` unless the user needs to create, edit, or
 chat, and grant data through groups your server assigns. Then restrict data
@@ -398,10 +406,12 @@ Server token generation is identical for cloud and self-hosted instances.
 3. Configure your production domains under allowed embed origins.
 4. Verify every token request against your own authenticated user and
    authorization rules.
-5. Sign the least-privileged `role` each user needs, and only group names your
+5. Sign only an email the user has verified, or one you derive from your own
+   user ID. A token for an existing member's email signs in as that member.
+6. Sign the least-privileged `role` each user needs, and only group names your
    server controls. Don't rely on hidden features or the sidebar to restrict
    access.
-6. Connect Basedash with read-only database credentials.
+7. Connect Basedash with read-only database credentials.
 
 Tokens default to a 10-minute lifetime. Shared dashboard filter tokens default
 to one hour. A valid full-app token is only needed when the iframe establishes
