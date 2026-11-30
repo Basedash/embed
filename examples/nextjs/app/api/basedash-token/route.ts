@@ -11,6 +11,8 @@ export async function GET() {
   }
 
   // Replace this example identity with the user from your authenticated session.
+  // Sign only an email the user has verified: a token for an existing member's
+  // email, including an admin's, signs in as that member.
   const token = await createEmbedToken({
     secret,
     orgId,
