@@ -47,7 +47,12 @@ Names of existing Basedash groups. When supplied, applied on every login:
 When `email` belongs to a verified Basedash account that is already an active
 member of the organization, including an admin, the embed signs in as that
 account and does not apply `role` or `groups`. Any other email gets a separate
-embed user that the claims manage.
+embed user that the claims manage, and later tokens for the same email sign in
+as that same embed user.
+
+So the signed `email` alone decides which identity the iframe gets. The SDK
+can't check who owns it, so `EmbedUser.email` and the README tell integrators to
+sign only verified emails or addresses derived from their own user IDs.
 
 Sources in the app repository:
 
