@@ -1,5 +1,15 @@
 # @basedash/embed
 
+## 0.4.0
+
+### Minor Changes
+
+- 4c854f3: Add the view-only `VIEWER` role to `BasedashRole`, and document how Basedash applies the `role` and `groups` claims. `createDashboardFilterToken` now throws before signing when a filter value contains `'`, `"`, `` ` ``, `\`, `;`, `--`, or `/*`, because Basedash renders signed values into chart SQL as raw text. The README now states that hiding features, the sidebar, or choosing a component is presentation only, not access control.
+
+### Patch Changes
+
+- 16a2945: Document that the signed `email` is the identity an embed signs in as: a token for an existing member's email, including an admin's, signs in as that member. `EmbedUser.email` and the README now say to sign only emails your server has verified, or addresses derived from your own user IDs.
+
 ## 0.3.0
 
 ### Minor Changes
